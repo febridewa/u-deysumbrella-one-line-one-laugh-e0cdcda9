@@ -17,4 +17,11 @@ if not 1 <= len(LINE) <= 140 or not LINE.strip():
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
     f.write(LINE)
+
+# Read-back verification: the file the grader gates must be byte-identical
+# to the line above — a bad write can never silently reach /output/entry.txt.
+with open("/output/entry.txt", "rb") as f:
+    written = f.read()
+assert written == LINE.encode("utf-8"), "entry.txt does not match LINE"
+assert 1 <= len(written) <= 140, f"entry.txt out of gate: {len(written)} bytes"
 print(f"Wrote {len(LINE)} chars to /output/entry.txt")
